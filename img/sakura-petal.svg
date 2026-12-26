@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 40" fill="none">
+  <defs>
+    <linearGradient id="sakura" x1="5" y1="3" x2="27" y2="37" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1F5"/>
+      <stop offset=".52" stop-color="#F4B2C5"/>
+      <stop offset="1" stop-color="#E784A2"/>
+    </linearGradient>
+    <linearGradient id="vein" x1="16" y1="10" x2="16" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9FB" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#D96E91" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 5C12 1 8 2 6 5 1 6 1 16 4 24c3 8 9 13 12 14 3-1 9-6 12-14 3-8 3-18-2-19-2-3-6-4-10 0Z" fill="url(#sakura)"/>
+  <path d="M16 8c-1 8-1 16 0 26M15 17l-6-5m7 13 7-7" stroke="url(#vein)" stroke-linecap="round" stroke-width="1.2"/>
+  <path d="M16 5C12 1 8 2 6 5 1 6 1 16 4 24c3 8 9 13 12 14 3-1 9-6 12-14 3-8 3-18-2-19-2-3-6-4-10 0Z" stroke="#D96E91" stroke-opacity=".3"/>
+</svg>

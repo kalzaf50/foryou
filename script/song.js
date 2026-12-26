@@ -15,6 +15,8 @@ if (!activeContent || !activeContent.song) {
   const currentTimeLabel = document.getElementById('currentTime');
   const durationLabel = document.getElementById('trackDuration');
   const waveformBars = [...musicPlayer.querySelectorAll('.music-waveform i')];
+  let sakuraPetals;
+  let sakuraGenerator;
 
   document.getElementById('trackTitle').textContent = activeContent.song.title;
   document.getElementById('trackArtist').textContent = activeContent.song.artist;
@@ -43,6 +45,54 @@ if (!activeContent || !activeContent.song) {
     waveformBars.forEach((bar, index) => bar.classList.toggle('is-played', index < playedBars));
   };
 
+  const startSakuraPetals = () => {
+    if (sakuraGenerator !== undefined || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    if (!sakuraPetals) {
+      sakuraPetals = document.createElement('div');
+      sakuraPetals.className = 'sakura-petals';
+      sakuraPetals.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sakuraPetals);
+    }
+
+    const generatePetal = () => {
+      const petal = document.createElement('span');
+      const duration = 28 + Math.random() * 16;
+      const currentLayer = sakuraPetals;
+      petal.className = 'sakura-petal';
+      petal.style.top = `${Math.random() * 100}%`;
+      petal.style.left = '-8%';
+      petal.style.setProperty('--sakura-drift-x', '115vw');
+      petal.style.setProperty('--sakura-drift-y', `${Math.random() * 24 - 12}vh`);
+      petal.style.setProperty('--sakura-size', `${14 + Math.random() * 13}px`);
+      petal.style.setProperty('--sakura-duration', `${duration}s`);
+      petal.style.setProperty('--sakura-start-rotation', `${Math.random() * 90 - 45}deg`);
+      petal.style.setProperty('--sakura-end-rotation', `${Math.random() * 540 - 270}deg`);
+      petal.addEventListener('animationend', () => {
+        petal.remove();
+        if (sakuraGenerator === undefined && currentLayer.childElementCount === 0) {
+          currentLayer.remove();
+          if (sakuraPetals === currentLayer) sakuraPetals = undefined;
+        }
+      }, { once: true });
+      currentLayer.appendChild(petal);
+    };
+
+    generatePetal();
+    sakuraGenerator = window.setInterval(generatePetal, 1600);
+  };
+
+  const stopSakuraPetals = () => {
+    if (sakuraGenerator !== undefined) {
+      window.clearInterval(sakuraGenerator);
+      sakuraGenerator = undefined;
+    }
+    if (sakuraPetals && sakuraPetals.childElementCount === 0) {
+      sakuraPetals.remove();
+      sakuraPetals = undefined;
+    }
+  };
+
   audioElement.addEventListener('loadedmetadata', updatePlaybackProgress);
   audioElement.addEventListener('durationchange', updatePlaybackProgress);
   audioElement.addEventListener('timeupdate', updatePlaybackProgress);
@@ -51,17 +101,21 @@ if (!activeContent || !activeContent.song) {
     playButton.hidden = true;
     pauseButton.hidden = false;
     musicStatus.textContent = 'Now playing';
+    startSakuraPetals();
   });
   audioElement.addEventListener('pause', () => {
     musicPlayer.classList.remove('is-playing');
     playButton.hidden = false;
     pauseButton.hidden = true;
+    stopSakuraPetals();
     if (!audioElement.ended) musicStatus.textContent = 'Paused';
   });
   audioElement.addEventListener('ended', () => {
+    stopSakuraPetals();
     musicStatus.textContent = 'Track finished';
   });
   audioElement.addEventListener('error', () => {
+    stopSakuraPetals();
     musicStatus.textContent = `Audio could not be loaded. Check ${activeContent.song.source}.`;
     console.error(`Could not load ${activeContent.song.source}.`, audioElement.error);
   });
