@@ -1,42 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="img/flowers.png" type="image/x-icon">
-    <title>Flowers</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0e7">
+  <meta name="robots" content="noindex, nofollow">
+  <title>For you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/gate.css">
 </head>
-<body>
-    <div class="shooting-stars">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    <div class="greetings">
-        <span>생일</span>
-        <span>축하해!</span>
-    </div>
-    <div class="description">
-        <span>❀ A gift for you ❀</span><br>
-        <span>use headphones and mobile for better experience</span>
-    </div>
-    <div class="button">
-        <button onclick="window.location.href='wish.html'">Always Click The Blue Button</button>
-    </div>     
-    <div class="arrows">
-        <img id="arrow1" src="img/arrow.png" alt="Arrow">
-        <img id="arrow2" src="img/arrow.png" alt="Arrow">
-        <img id="arrow3" src="img/arrow.png" alt="Arrow">
-    </div>
-  
+<body class="gate-page">
+  <div class="confetti" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <main class="gate-content" id="gateContent">
+    <h1>For you</h1>
+    <form id="codeForm" class="code-form">
+      <label class="visually-hidden" for="codeInput">Please enter the code</label>
+      <input id="codeInput" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code here please :)" required>
+      <button type="submit">Enter</button>
+      <p class="form-message" id="codeMessage" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="script/birthday-content.js"></script>
+  <script src="script/gate.js"></script>
 </body>
 </html>

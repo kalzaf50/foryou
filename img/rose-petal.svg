@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" fill="none">
+  <defs>
+    <linearGradient id="petal" x1="13" y1="8" x2="37" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F05A70"/>
+      <stop offset=".48" stop-color="#C91E3D"/>
+      <stop offset="1" stop-color="#7F1028"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="15" y1="15" x2="27" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB0B6" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#F15B70" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3C18 12 4 22 7 39c2 12 10 20 18 22 10-6 18-17 17-30C41 17 31 8 24 3Z" fill="url(#petal)"/>
+  <path d="M24 8C16 20 13 34 22 53" stroke="url(#shine)" stroke-linecap="round" stroke-width="4"/>
+  <path d="M24 3C18 12 4 22 7 39c2 12 10 20 18 22 10-6 18-17 17-30C41 17 31 8 24 3Z" stroke="#86172D" stroke-opacity=".35" stroke-width="1.5"/>
+</svg>

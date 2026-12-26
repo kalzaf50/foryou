@@ -1,0 +1,260 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #442b42;
+  background: linear-gradient(180deg, #fff1e7 0%, #fff1e7 68%, #f9dce0 100%);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.gate-page::before,
+.gate-page::after {
+  position: fixed;
+  z-index: 0;
+  width: clamp(220px, 42vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+  filter: blur(65px);
+  opacity: .38;
+  pointer-events: none;
+  animation: pastelGlow 16s ease-in-out infinite alternate;
+}
+
+.gate-page::before {
+  top: 16%;
+  left: 12%;
+  background: #ffcbd7;
+}
+
+.gate-page::after {
+  right: 8%;
+  bottom: 4%;
+  background: #c9eadb;
+  animation-delay: -8s;
+  animation-duration: 19s;
+}
+
+.gate-content {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 48px, 360px);
+  text-align: center;
+  animation: gateEnter .75s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.gate-content h1 {
+  margin: 0 0 25px;
+  color: #432842;
+  font-family: inherit;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  font-weight: 700;
+}
+
+.code-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.code-form input {
+  width: 220px;
+  max-width: calc(100vw - 130px);
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(90, 62, 79, .2);
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, .84);
+  color: #442b42;
+  font: inherit;
+  font-size: .9rem;
+  text-align: center;
+}
+
+.code-form input::placeholder {
+  color: #766b78;
+  opacity: 1;
+}
+
+.code-form input:focus {
+  border-color: #df5071;
+  box-shadow: 0 0 0 3px rgba(223, 80, 113, .16);
+}
+
+.code-form button {
+  min-width: 78px;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: #d82e58;
+  box-shadow: 0 6px 16px rgba(197, 44, 80, .2);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.code-form button:hover {
+  transform: translateY(-2px);
+  background: #bd234a;
+}
+
+.code-form button:focus-visible {
+  outline: 3px solid rgba(216, 46, 88, .35);
+  outline-offset: 3px;
+}
+
+.code-form button:disabled {
+  cursor: wait;
+}
+
+.form-message {
+  width: 100%;
+  min-height: 1.25em;
+  margin: 3px 0 0;
+  color: #a82d4c;
+  font-size: .85rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.confetti {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.celebration-burst {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burst-piece {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--piece-width);
+  height: var(--piece-height);
+  border-radius: 2px;
+  opacity: 0;
+  animation: confettiBurst 1.2s cubic-bezier(.12, .55, .28, 1) var(--delay) both;
+}
+
+.confetti i {
+  position: absolute;
+  top: -18px;
+  width: 5px;
+  height: 12px;
+  border-radius: 5px;
+  background: #f3a5bd;
+  animation: confettiFall var(--fall-duration, 10s) linear infinite;
+}
+
+.confetti i:nth-child(1) { left: 16%; --fall-duration: 11s; --sway: 34px; --spin: 400deg; animation-delay: -7s; }
+.confetti i:nth-child(2) { left: 68%; background: #8dd8c0; --fall-duration: 13s; --sway: -42px; --spin: -540deg; animation-delay: -3s; }
+.confetti i:nth-child(3) { left: 84%; background: #d1a2e3; --fall-duration: 9s; --sway: 24px; --spin: 620deg; animation-delay: -5.5s; }
+.confetti i:nth-child(4) { left: 10%; background: #ffd178; --fall-duration: 14s; --sway: -30px; --spin: -420deg; animation-delay: -10s; }
+.confetti i:nth-child(5) { left: 91%; background: #f18e78; --fall-duration: 10s; --sway: -38px; --spin: 500deg; animation-delay: -2s; }
+.confetti i:nth-child(6) { left: 22%; background: #cab0ec; --fall-duration: 12s; --sway: 46px; --spin: -600deg; animation-delay: -8s; }
+.confetti i:nth-child(7) { left: 78%; background: #f5adbd; --fall-duration: 15s; --sway: -24px; --spin: 440deg; animation-delay: -12s; }
+.confetti i:nth-child(8) { left: 8%; background: #f8cf78; --fall-duration: 9.5s; --sway: 38px; --spin: -520deg; animation-delay: -4s; }
+.confetti i:nth-child(9) { left: 89%; background: #91d6c6; --fall-duration: 13.5s; --sway: -44px; --spin: 580deg; animation-delay: -9s; }
+.confetti i:nth-child(10) { left: 29%; background: #ed9985; --fall-duration: 10.5s; --sway: 28px; --spin: -400deg; animation-delay: -6s; }
+.confetti i:nth-child(11) { left: 72%; background: #c6a1e4; --fall-duration: 12.5s; --sway: -32px; --spin: 650deg; animation-delay: -1.5s; }
+.confetti i:nth-child(12) { left: 42%; background: #f4cb70; --fall-duration: 14.5s; --sway: 42px; --spin: -480deg; animation-delay: -11s; }
+.confetti i:nth-child(13) { left: 55%; background: #ed9db6; --fall-duration: 11.5s; --sway: -26px; --spin: 540deg; animation-delay: -5s; }
+.confetti i:nth-child(14) { left: 47%; background: #9bdac5; --fall-duration: 8.5s; --sway: 36px; --spin: -620deg; animation-delay: -7.5s; }
+
+.confetti i:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.gate-content.is-leaving {
+  animation: gateExit .4s ease-in forwards;
+}
+
+.gate-content.is-leaving.is-celebrating {
+  animation-duration: 1.45s;
+}
+
+.burst-piece {
+  animation-duration: 1.25s;
+}
+
+@keyframes gateEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gateExit {
+  to { opacity: 0; transform: translateY(-8px) scale(.98); }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) rotate(0);
+  }
+  8% { opacity: .9; }
+  72% { opacity: .85; }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sway), 110vh, 0) rotate(var(--spin));
+  }
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--distance)) rotate(var(--spin));
+  }
+}
+
+@keyframes pastelGlow {
+  from { transform: translate3d(-14px, 12px, 0) scale(.88); opacity: .25; }
+  to { transform: translate3d(22px, -18px, 0) scale(1.12); opacity: .48; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
