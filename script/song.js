@@ -60,7 +60,7 @@ if (!activeContent || !activeContent.song) {
       const duration = 28 + Math.random() * 16;
       const currentLayer = sakuraPetals;
       petal.className = 'sakura-petal';
-      petal.style.top = `${Math.random() * 100}%`;
+      petal.style.top = `${window.scrollY + Math.random() * window.innerHeight}px`;
       petal.style.left = '-8%';
       petal.style.setProperty('--sakura-drift-x', '115vw');
       petal.style.setProperty('--sakura-drift-y', `${Math.random() * 24 - 12}vh`);
