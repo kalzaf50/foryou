@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <title>A song for you</title>
+  <link rel="icon" href="img/flowers.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/birthday.css">
+</head>
+<body class="birthday-page">
+  <main class="experience">
+    <section class="screen gift-screen music-screen" aria-live="polite">
+      <div class="screen-content">
+        <div class="music-player" id="musicPlayer">
+          <p class="step-label">A song for you</p>
+          <h2 class="music-title" id="trackTitle"></h2>
+          <p class="music-artist" id="trackArtist"></p>
+          <div class="turntable-scene" aria-hidden="true">
+            <svg class="turntable-art" viewBox="0 0 640 360" focusable="false">
+              <defs>
+                <linearGradient id="turntableWood" x1="130" y1="165" x2="520" y2="292" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#bd784b"/>
+                  <stop offset=".52" stop-color="#92512f"/>
+                  <stop offset="1" stop-color="#63351f"/>
+                </linearGradient>
+                <linearGradient id="turntableTop" x1="170" y1="130" x2="460" y2="250" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#d29460"/>
+                  <stop offset="1" stop-color="#9d5b35"/>
+                </linearGradient>
+                <linearGradient id="recordSurface" x1="200" y1="150" x2="450" y2="236" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#343437"/>
+                  <stop offset=".5" stop-color="#111113"/>
+                  <stop offset="1" stop-color="#29292c"/>
+                </linearGradient>
+                <filter id="turntableShadow" x="70" y="70" width="520" height="280" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                  <feGaussianBlur stdDeviation="12"/>
+                </filter>
+              </defs>
+              <ellipse cx="330" cy="300" rx="230" ry="23" fill="#40291e" opacity=".2" filter="url(#turntableShadow)"/>
+              <path d="m156 156 333-34 66 94-349 54-65-114Z" fill="#e9c779" fill-opacity=".16" stroke="#a87836" stroke-opacity=".65" stroke-width="5" stroke-linejoin="round"/>
+              <path d="m156 156 333-34-11 12-302 32-20 92-9-3 9-99Z" fill="#f7dda0" fill-opacity=".14" stroke="#d8b66c" stroke-opacity=".35" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m105 194 344-39 94 93-356 57-82-111Z" fill="url(#turntableWood)" stroke="#704126" stroke-width="5" stroke-linejoin="round"/>
+              <path d="m105 194 344-39v25l-333 39-11-25Z" fill="url(#turntableTop)" opacity=".78"/>
+              <path d="m187 263 356-57v43l-356 62v-48Z" fill="#5b3020" stroke="#49271b" stroke-width="3" stroke-linejoin="round"/>
+              <path d="m205 272 318-52v28l-318 55v-31Z" fill="#171719"/>
+              <path d="m127 190 319-36 64 64-330 53-53-81Z" fill="#b9784b" opacity=".42"/>
+              <ellipse cx="303" cy="207" rx="145" ry="67" transform="rotate(-7 303 207)" fill="#111113" stroke="#3e3d3c" stroke-width="4"/>
+              <ellipse cx="303" cy="207" rx="132" ry="60" transform="rotate(-7 303 207)" fill="url(#recordSurface)" stroke="#4c4b4b" stroke-width="2"/>
+              <ellipse cx="303" cy="207" rx="112" ry="51" transform="rotate(-7 303 207)" fill="none" stroke="#5d5c5c" stroke-opacity=".5"/>
+              <ellipse cx="303" cy="207" rx="94" ry="43" transform="rotate(-7 303 207)" fill="none" stroke="#666565" stroke-opacity=".38"/>
+              <ellipse cx="303" cy="207" rx="75" ry="34" transform="rotate(-7 303 207)" fill="none" stroke="#666565" stroke-opacity=".32"/>
+              <ellipse cx="303" cy="207" rx="42" ry="20" transform="rotate(-7 303 207)" fill="#c64b42"/>
+              <ellipse cx="303" cy="207" rx="4" ry="2.5" transform="rotate(-7 303 207)" fill="#f1d7b1"/>
+              <path d="m461 163 31 4-48 55-12-5 42-45-22-2 9-7Z" fill="#252528" stroke="#111113" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="465" cy="163" r="13" fill="#29292b" stroke="#71665a" stroke-width="4"/>
+              <circle cx="466" cy="163" r="4" fill="#c09a5b"/>
+              <path d="m430 217-8 11" stroke="#d8d4cc" stroke-linecap="round" stroke-width="3"/>
+              <circle cx="518" cy="194" r="8" fill="#282528" stroke="#c18f56" stroke-width="3"/>
+              <path d="m163 281 22 3" stroke="#d49861" stroke-linecap="round" stroke-width="2" opacity=".75"/>
+            </svg>
+          </div>
+          <div class="music-waveform" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="player-timeline">
+            <input class="player-progress" type="range" min="0" max="1000" value="0" aria-label="Track progress" disabled>
+            <div class="player-times">
+              <span id="currentTime">0:00</span>
+              <span id="trackDuration">0:00</span>
+            </div>
+          </div>
+          <audio class="music-audio" preload="metadata" playsinline>
+            <source id="trackSource" type="audio/mpeg">
+          </audio>
+          <div class="music-controls">
+            <button class="player-icon" type="button" data-audio-control="shuffle" aria-label="Shuffle is unavailable for a single track" title="Only one track is loaded" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </button>
+            <button class="player-icon" type="button" aria-label="Previous track is unavailable" title="Only one track is loaded" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6 8 12l11 6V6Z"/></svg>
+            </button>
+            <button class="player-play" type="button" data-audio-control="play" aria-label="Play">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg>
+            </button>
+            <button class="player-play" type="button" data-audio-control="pause" aria-label="Pause" hidden>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+            </button>
+            <button class="player-icon" type="button" aria-label="Next track is unavailable" title="Only one track is loaded" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l11 6-11 6V6Z"/></svg>
+            </button>
+            <button class="player-icon" type="button" data-audio-control="repeat" aria-label="Repeat off" aria-pressed="false" title="Repeat track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg>
+            </button>
+          </div>
+          <p class="music-status" id="musicStatus" role="status" aria-live="polite">Press play to listen</p>
+          <div class="music-navigation">
+            <a class="button button-secondary" href="letter.html">Back to your letter</a>
+            <a class="button button-secondary replay-button" href="birthday.html">Replay from the beginning</a>
+          </div>
+          <p class="progress" id="musicSignature"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script/birthday-content.js"></script>
+  <script src="script/song.js"></script>
+</body>
+</html>
