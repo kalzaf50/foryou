@@ -767,7 +767,7 @@ h1 {
 .message-notification {
   position: relative;
   z-index: 2;
-  width: min(390px, calc(100vw - 32px));
+  width: min(390px, 100%, calc(100vw - 32px));
   margin: 18px auto 0;
   opacity: 0;
   transform: translateY(16px);
@@ -1199,7 +1199,25 @@ h1 {
   }
 
   .music-controls {
-    gap: 14px;
+    gap: 6px;
+  }
+
+  .player-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .player-play {
+    width: 56px;
+    height: 56px;
+  }
+
+  .player-progress {
+    height: 24px;
+  }
+
+  .replay-button {
+    min-height: 44px;
   }
 
   .music-waveform {

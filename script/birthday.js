@@ -174,7 +174,7 @@ if (!activeContent) {
         <button class="button button-secondary" type="button" data-step="welcome">Back</button>
         <button class="button button-primary" type="button" data-step="final">A song for you</button>
       </div>
-      <p class="progress">A little birthday journey · 2 of 3</p>`;
+      `;
     } else if (step === 'final') {
       screenContent.innerHTML = `
       <div class="music-player" id="musicPlayer">
@@ -262,7 +262,6 @@ if (!activeContent) {
         </div>
         <p class="music-status" id="musicStatus" role="status" aria-live="polite">Press play to listen</p>
         <button class="button button-secondary replay-button" type="button" data-step="welcome">Replay from the beginning</button>
-        <p class="progress">Made with love, for ${activeContent.name} · ${activeContent.year}</p>
       </div>
       `;
 

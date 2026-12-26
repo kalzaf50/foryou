@@ -20,7 +20,6 @@ if (!activeContent || !activeContent.song) {
 
   document.getElementById('trackTitle').textContent = activeContent.song.title;
   document.getElementById('trackArtist').textContent = activeContent.song.artist;
-  document.getElementById('musicSignature').textContent = `Made with love, for ${activeContent.name} · ${activeContent.year}`;
   sourceElement.src = activeContent.song.source;
   audioElement.load();
 
